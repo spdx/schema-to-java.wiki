@@ -7,7 +7,7 @@
 # Project Title
  Generate Java Model Classes from XML Schema
 
-**Student Details:** **Anisha Srivastava** **|** [GitHub](https://github.com/AnishaSrivastava1411) **|** [LinkedIn](https://www.linkedin.com/in/anisha-srivastava-5bb621177/) **|** [Email-Id](anishasrivastava1411@gmail.com)
+**Student Details:** **Anisha Srivastava** **|** [GitHub](https://github.com/AnishaSrivastava1411) **|** [LinkedIn](https://www.linkedin.com/in/anisha-srivastava-5bb621177/)
 
 **Mentors:** [Gary O'Neall](https://github.com/goneall) and [Rohit Lodha](https://github.com/rtgdk)
 
