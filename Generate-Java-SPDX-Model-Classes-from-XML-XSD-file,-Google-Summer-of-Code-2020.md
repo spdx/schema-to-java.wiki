@@ -16,9 +16,9 @@ The project was aimed at generating Java Model Classes from proposed XML Schema 
 
 
 # Work Overview
-*  My first task was to generate model classes from the schema. To do this JiBX tool was used. A setup was created to install all plugins and dependencies for the project. JiBX’s **schema-codegen** plugins enabled conversion. The XSD file was added as an input and the output directory was changed to keep all relevant classes in a single directory for upcoming tasks. This successfully generated the classes.
+*  My first task was to generate model classes from the schema. To do this JiBX tool was used. A setup was created to install all plugins and dependencies for the project. JiBX’s ```schema-codegen``` plugins enabled conversion. The XSD file was added as an input and the output directory was changed to keep all relevant classes in a single directory for upcoming tasks. This successfully generated the classes.
 
-* The upcoming tasks were mostly focused on the customization of codes to make them more functional. To do this the JAR file was created to extend the [Decorator](https://github.com/jibx/core/tree/65f9dd8bda1e3125179b7226e9165f11d3274547/build/src/org/jibx/schema/codegen/extend) classes of tool(JiBX). A number of JiBX methods and eclipse packages were used in the code. This helped in modifying the respective Decorator class to complete every preferable customization.  The JAR created was later added as a [dependency](https://github.com/spdx/schema-to-java/network/dependencies) to the project to reflect changes of Decorator classes into generated model classes. The [XML file](https://github.com/spdx/schema-to-java/blob/master/src/main/custom/GlobalCustomization.xml) was created to enforce customization over every class. This file required time to time modification as per the tasks. 
+* The upcoming tasks were mostly focused on the customization of codes to make them more functional. To do this the JAR file was created to extend the [Decorator](https://github.com/jibx/core/tree/65f9dd8bda1e3125179b7226e9165f11d3274547/build/src/org/jibx/schema/codegen/extend) classes of the tool(JiBX). The number of JiBX methods and eclipse packages were used in the code. This helped in modifying the respective Decorator class to complete every preferable customization.  The JAR created was later added as a [dependency](https://github.com/spdx/schema-to-java/network/dependencies) to the project to reflect changes of Decorator classes into generated model classes. The [XML file](https://github.com/spdx/schema-to-java/blob/master/src/main/custom/GlobalCustomization.xml) was created to enforce customization over every class. This file required time to time modification as per the tasks. 
 
  **Global Customization:** 
 
@@ -53,8 +53,8 @@ I did a detailed analysis of the generated classes and the existing classes to d
 
 The close analysis of classes demands some more changes in generated classes. 
 
-* The customization over getters and setter which call methods to get and set more features.
-* Addition of few more methods in generated classes which are present in classes of [spdx-java-library](https://github.com/spdx/Spdx-Java-Library/tree/24177dd4f30db4bb9aac107e578ca3e863b8d79d/src/main/java/org/spdx/library/model) but not in schema-to-java classes.
+* The customization over getters and setters which call methods to get and set more features.
+* Addition of a few more methods in generated classes which are present in classes of [spdx-java-library](https://github.com/spdx/Spdx-Java-Library/tree/24177dd4f30db4bb9aac107e578ca3e863b8d79d/src/main/java/org/spdx/library/model) but not in schema-to-java classes.
 * The changes in list return type.
 
 The issue has been raised for some of the leftovers.
