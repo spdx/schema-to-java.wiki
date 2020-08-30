@@ -31,10 +31,13 @@ This helped in applying customizations either to a particular schema or to a set
 **A. For non-enum classes:**
 1. Extended each class by a superclass: The classes which didn't have a predetermined superclass were extended by a common superclass, [ModelObject.java](https://github.com/spdx/Spdx-Java-Library/blob/24177dd4f30db4bb9aac107e578ca3e863b8d79d/src/main/java/org/spdx/library/model/ModelObject.java). Since enums don’t extend any base class, in this task enums and non-enum classes were bifurcated.
 
-2. Added Constructors: The task was to add two parameterized constructors to each generated non-enum classes. Along with the invocation of super() in constructors to access the methods of the superclass.
+2. Added Constructors: The task was to add two par constructors to each generated non-enum classes. Along with the invocation of super() in constructors to access the methods of the superclass.
 
 3. Added getType() : A new method getType() was added to each class with String as return type and a block with the return statement.
 
+4. Change in list return Type: This task included changing the return type and data member type from List to Collection. JIBX has an existing extension to change the type used for implementing lists - [ListImplementationDecorator](https://github.com/jibx/core/blob/397b21b61cb4c31e20b569e4334de57d154a159e/build/src/org/jibx/schema/codegen/extend/ListImplementationDecorator.java#L60).
+
+ 
 
 **B. For Enums:**
 1.  Generated methods of Enums:  Added an interface ```IndividualUriValue.java``` to the project directory which every Enum will implement. The methods were similarly added to the enums as did for non-enum classes. And last but not the least, modified enumeration values by removing Enum name from each value. This could be done by adding ```SPDXNameConverter.java``` class which extends [DefaultNameConverter.java](https://github.com/jibx/core/blob/65f9dd8bda1e3125179b7226e9165f11d3274547/build/src/org/jibx/schema/codegen/extend/DefaultNameConverter.java) 
@@ -48,16 +51,6 @@ I did a detailed analysis of the generated classes and the existing classes to d
 
 **Here is the link of the spreadsheet:**  https://docs.google.com/spreadsheets/d/1TUfUuYZEjt6Wqp0Erc2l_GmC0cWODDjkkHTai9llpEU/edit?usp=sharing
 
-
-# Work left to be done
-
-The close analysis of classes demands some more changes in generated classes. 
-
-* The customization over getters and setters which call methods to get and set more features.
-* Addition of a few more methods in generated classes which are present in classes of [spdx-java-library](https://github.com/spdx/Spdx-Java-Library/tree/24177dd4f30db4bb9aac107e578ca3e863b8d79d/src/main/java/org/spdx/library/model) but not in schema-to-java classes.
-* The changes in list return type.
-
-The issue has been raised for some of the leftovers.
 
 
 
@@ -84,9 +77,24 @@ The issue has been raised for some of the leftovers.
 **List of Issues:** https://github.com/spdx/schema-to-java/issues?q=is%3Aopen+is%3Aissue
 
 
+# Work left to be done
+
+The close analysis of classes demands some more changes in generated classes. 
+
+* The customization over getters and setters which call methods to get and set more features.
+* Addition of a few more methods in generated classes which are present in classes of [spdx-java-library](https://github.com/spdx/Spdx-Java-Library/tree/24177dd4f30db4bb9aac107e578ca3e863b8d79d/src/main/java/org/spdx/library/model) but not in schema-to-java classes.
+* The changes in list return type.
+
+The issues has been raised for some of the leftovers- [Issues](https://github.com/spdx/schema-to-java/issues?q=is%3Aopen+is%3Aissue)
+
+A Pull Request still open- [PR](https://github.com/spdx/schema-to-java/pull/10) 
+
+
  
 # Link to project's working details
 To have the idea of project installation and working in detail please refer to the [README.md](https://github.com/spdx/schema-to-java/blob/master/README.md)
+
+
 
 
 # Acknowledgement
